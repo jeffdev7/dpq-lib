@@ -16,21 +16,21 @@ namespace DPQ.lib.Strategies
         private static readonly Regex CpfRegex = new(
             @"^\s*(\d{3})\.?(\d{3})\.?(\d{3})-?(\d{2})\s*$",
             RegexOptions.Compiled);
-        public bool CanHandle(string strategyName) => strategyName == "CPF";
+        public bool CanHandle(EPII strategyName) => strategyName == EPII.CPF;
 
-        public string Mask(string value, MaskingLevel level)
+        public string Mask(string value, EMaskingLevel level)
         {
             if (string.IsNullOrEmpty(value)) 
                 return value;
 
             return level switch
             {
-                MaskingLevel.None => value,
-                MaskingLevel.Partial => CpfRegex.IsMatch(value)
+                EMaskingLevel.None => value,
+                EMaskingLevel.Partial => CpfRegex.IsMatch(value)
                                ? CpfRegex.Replace(value, "***.***.***-$4")   // keeps the 2 check digits
                                : FullMask,
-                MaskingLevel.Full => FullMask,
-                MaskingLevel.Encrypted => EncryptionService.Encrypt(value),
+                EMaskingLevel.Full => FullMask,
+                EMaskingLevel.Encrypted => EncryptionService.Encrypt(value),
                 _ => value
             };
         }

@@ -34,14 +34,14 @@ namespace DPQ.lib.Services
         /// <summary>
         /// Mask function
         /// 
-        /// <para>Strategies: CPF, CreditCard, Phone, Email, SSN</para>
+        /// <para>Strategies: CPF, CREDITCARD, PHONE, EMAIL, SSN</para>
         /// 
         /// <para>Examples: </para>
-        /// <para> for CPF: Mask(data, "CPF", MaskingLevel.Full);</para>
-        /// <para> for Social Security Number: Mask(data, "SSN", MaskingLevel.Full);</para>
+        /// <para> for CPF: Mask(data, EPII.CPF, EMaskingLevel.Partial);</para>
+        /// <para> for Social Security Number: Mask(data, EPII.SSN, EMaskingLevel.Full);</para>
         /// 
         /// </summary>
-        public string Mask(string value, string strategyName, MaskingLevel level)
+        public string Mask(string value, EPII strategyName, EMaskingLevel level)
         {
             var strategy = _strategies.FirstOrDefault(s => s.CanHandle(strategyName));
             return strategy?.Mask(value, level) ?? value;

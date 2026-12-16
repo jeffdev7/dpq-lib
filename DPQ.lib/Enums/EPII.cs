@@ -1,23 +1,23 @@
 ﻿namespace DPQ.lib.Enums
 {
     /// <summary>
-    /// Define data classification
+    /// Types of PII
     /// </summary>
-    public enum DataClassification
+    public enum EPII
     {
         /// <summary></summary>
-        Public,
+        CPF,
 
         /// <summary></summary>
-        Internal,
+
+        CREDITCARD,
 
         /// <summary></summary>
-        Confidential,
+        EMAIL,
 
         /// <summary></summary>
-        Sensitive,
-
+        PHONE,
         /// <summary></summary>
-        HighlySensitive
+        SSN
     }
 }

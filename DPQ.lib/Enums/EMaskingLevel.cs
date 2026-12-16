@@ -3,7 +3,7 @@
     /// <summary>
     /// Define the levels of available masking
     /// </summary>
-    public enum MaskingLevel
+    public enum EMaskingLevel
     {
         /// <summary><para>No mask</para></summary>
         None,
