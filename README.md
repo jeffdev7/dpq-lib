@@ -64,7 +64,7 @@ mask.Mask("1234 5678 9012 3456", "CreditCard", MaskingLevel.Partial);
 .NET 8.0+ No external dependencies
 
 ### Version
-`1.1.2`
+`2.2.3`
 <br/>
 <ul>
   <li>
