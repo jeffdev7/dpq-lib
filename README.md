@@ -23,25 +23,29 @@ Console.WriteLine(masked); // Output: ***.***.***.01
   var mask = new MaskingService();
 
 // CPF (Brazilian Tax ID)
-mask.Mask("123.456.789-01", "CPF", MaskingLevel.Partial);
+mask.Mask("123.456.789-01", EPII.CPF, EMaskingLevel.Partial);
 // Output: ***.***.***.01
 
+// Social Security Number
+mask.Mask("550-87-9288", EPII.SSN, EMaskingLevel.Partial);
+// Output: ***-**-9288
+  
 // Email
-mask.Mask("john@email.com", "Email", MaskingLevel.Partial);
+mask.Mask("john@email.com", EPII.Email, EMaskingLevel.Partial);
 // Output: j***n@email.com
 
 // Phone
-mask.Mask("(11) 98765-4321", "Phone", MaskingLevel.Partial);
+mask.Mask("(11) 98765-4321", EPII.Phone, EMaskingLevel.Partial);
 // Output: (11) ****-4321
 
 // Credit Card
-mask.Mask("1234 5678 9012 3456", "CreditCard", MaskingLevel.Partial);
+mask.Mask("1234 5678 9012 3456", EPII.CreditCard, EMaskingLevel.Partial);
 // Output: **** **** **** 3456
 </code></pre>
 
 ### 📋 Features
 
-✅ Ready-to-use strategies: CPF, Email, Phone, Credit Card
+✅ Ready-to-use strategies: CPF, Email, Phone, Credit Card, Social Security Number
 
 ✅ 4 masking levels: None, Partial, Full, Encrypted
 
