@@ -18,7 +18,7 @@ using DPQ.Core;
 
 var mask = new MaskingService();
 string cpf = "123.456.789-01";
-var masked = mask.Mask(cpf, "CPF", MaskingLevel.Partial);
+var masked = mask.Mask(cpf, EPII.CPF, EMaskingLevel.Partial);
 
 Console.WriteLine(masked); // Output: ***.***.***.01
 

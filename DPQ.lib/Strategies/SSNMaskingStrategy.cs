@@ -16,21 +16,21 @@ namespace DPQ.lib.Strategies
         private static readonly Regex SsnRegex = new(
             @"^\s*(\d{3})[-\s]?(\d{2})[-\s]?(\d{4})\s*$",
             RegexOptions.Compiled);
-        public bool CanHandle(string strategyName) => strategyName == "SSN";
+        public bool CanHandle(EPII strategyName) => strategyName == EPII.SSN;
 
-        public string Mask(string value, MaskingLevel level)
+        public string Mask(string value, EMaskingLevel level)
         {
             if (string.IsNullOrEmpty(value)) 
                 return value;
 
             return level switch
             {
-                MaskingLevel.None => value,
-                MaskingLevel.Partial => SsnRegex.IsMatch(value)
+                EMaskingLevel.None => value,
+                EMaskingLevel.Partial => SsnRegex.IsMatch(value)
                     ? SsnRegex.Replace(value, "***-**-$3")   // keeps last 4 digits
                     : FullMask,                               // unrecognized format: fail safe
-                MaskingLevel.Full => FullMask,
-                MaskingLevel.Encrypted => EncryptionService.Encrypt(value),
+                EMaskingLevel.Full => FullMask,
+                EMaskingLevel.Encrypted => EncryptionService.Encrypt(value),
                 _ => value
             };
         }

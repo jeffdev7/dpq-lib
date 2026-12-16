@@ -9,19 +9,19 @@ namespace DPQ.lib.Strategies
     /// </summary>
     public class EmailMaskingStrategy : IMaskingStrategy
     {
-        public bool CanHandle(string strategyName) => strategyName == "Email";
+        public bool CanHandle(EPII strategyName) => strategyName == EPII.EMAIL;
 
-        public string Mask(string value, MaskingLevel level)
+        public string Mask(string value, EMaskingLevel level)
         {
             if (string.IsNullOrEmpty(value)) 
                 return value;
 
             return level switch
             {
-                MaskingLevel.None => value,
-                MaskingLevel.Partial => MaskEmailPartial(value),
-                MaskingLevel.Full => "***@***.***",
-                MaskingLevel.Encrypted => EncryptionService.Encrypt(value),
+                EMaskingLevel.None => value,
+                EMaskingLevel.Partial => MaskEmailPartial(value),
+                EMaskingLevel.Full => "***@***.***",
+                EMaskingLevel.Encrypted => EncryptionService.Encrypt(value),
                 _ => value
             };
         }

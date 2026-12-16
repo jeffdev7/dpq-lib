@@ -7,7 +7,7 @@ namespace DPQ.lib.Interface
     /// </summary>
     public interface IMaskingStrategy
     {
-        string Mask(string value, MaskingLevel level);
-        bool CanHandle(string strategyName);
+        string Mask(string value, EMaskingLevel level);
+        bool CanHandle(EPII strategyName);
     }
 }
