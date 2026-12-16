@@ -68,13 +68,13 @@ mask.Mask("1234 5678 9012 3456", "CreditCard", MaskingLevel.Partial);
 <br/>
 <ul>
   <li>
-    1: feature/functionality
+    2: feature/functionality
   </li>
   <li>
-    1: code refact
+    2: code refact
   </li>
   <li>
-2: documentation
+3: documentation
   </li>
 </ul>
 
