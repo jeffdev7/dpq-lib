@@ -13,7 +13,7 @@ using DPQ.lib;
 
 var mask = new MaskingService();
 string cpf = "123.456.789-01";
-var masked = mask.Mask(cpf, "CPF", MaskingLevel.Partial);
+var masked = mask.Mask(cpf, EPII.CPF, EMaskingLevel.Partial);
 
 Console.WriteLine(masked); // Output: ***.***.***.01
 </code></pre>
@@ -64,17 +64,17 @@ mask.Mask("1234 5678 9012 3456", "CreditCard", MaskingLevel.Partial);
 .NET 8.0+ No external dependencies
 
 ### Version
-`2.2.3`
+`2.3.4`
 <br/>
 <ul>
   <li>
     2: feature/functionality
   </li>
   <li>
-    2: code refact
+    3: code refact
   </li>
   <li>
-3: documentation
+4: documentation
   </li>
 </ul>
 
