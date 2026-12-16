@@ -34,9 +34,11 @@ namespace DPQ.lib.Services
         /// <summary>
         /// Mask function
         /// 
-        /// <para>Strategies: CPF, CreditCard, Phone, Email, Social Security Number</para>
+        /// <para>Strategies: CPF, CreditCard, Phone, Email, SSN</para>
         /// 
-        /// <para>Example: Mask(data, "CPF", MaskingLevel.Full);</para>
+        /// <para>Examples: </para>
+        /// <para> for CPF: Mask(data, "CPF", MaskingLevel.Full);</para>
+        /// <para> for Social Security Number: Mask(data, "SSN", MaskingLevel.Full);</para>
         /// 
         /// </summary>
         public string Mask(string value, string strategyName, MaskingLevel level)

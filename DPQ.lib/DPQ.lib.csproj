@@ -3,10 +3,10 @@
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
 	  <PackageId>DPQ.lib</PackageId>
-	  <Version>2.2.2</Version>
+	  <Version>2.2.3</Version>
 	  <Authors>Jeff</Authors>
 	  <Description>A simple modern approach for masking Personally Identifiable Information (PII) following DPQ</Description>
-	  <PackageTags>datamesh;masking;cpf;lgpd;gdpr;privacy</PackageTags>
+	  <PackageTags>pii;datamesh;masking;cpf;social security number;lgpd;gdpr;privacy</PackageTags>
 	  <PackageLicenseExpression>MIT</PackageLicenseExpression>
 	  <GenerateDocumentationFile>true</GenerateDocumentationFile>
 	  <PackageReadmeFile>README.md</PackageReadmeFile>
