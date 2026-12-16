@@ -24,6 +24,7 @@ namespace DPQ.lib.Services
             _strategies.Add(new EmailMaskingStrategy());
             _strategies.Add(new PhoneMaskingStrategy());
             _strategies.Add(new CreditCardMaskingStrategy());
+            _strategies.Add(new SSNMaskingStrategy());
         }
 
         public void RegisterStrategy(IMaskingStrategy strategy)
@@ -33,7 +34,7 @@ namespace DPQ.lib.Services
         /// <summary>
         /// Mask function
         /// 
-        /// <para>Strategies: CPF, CreditCard, Phone, Email</para>
+        /// <para>Strategies: CPF, CreditCard, Phone, Email, Social Security Number</para>
         /// 
         /// <para>Example: Mask(data, "CPF", MaskingLevel.Full);</para>
         /// 

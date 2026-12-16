@@ -2,7 +2,7 @@
 
 📋 Features
 
-✅ Ready-to-use strategies: CPF, Email, Phone, Credit Card
+✅ Ready-to-use strategies: CPF, Email, Phone, Credit Card, Social Security Number
 
 ✅ 4 masking levels: None, Partial, Full, Encrypted
 
