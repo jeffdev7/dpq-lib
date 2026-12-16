@@ -2,6 +2,7 @@ name: Publish NuGet package
 
 on:
   push:
+    branches: [main]
     tags:
       - 'v*'          # publish when you push a tag like v1.2.0
   workflow_dispatch:   # or run manually
