@@ -7,9 +7,15 @@ namespace DPQ.lib.Strategies
 {
     /// <summary>
     /// CPF masking
+    /// Accepts 123.456.789-09 or 12345678909
     /// </summary>
     public class CPFMaskingStrategy : IMaskingStrategy
     {
+        private const string FullMask = "***.***.***-**";
+
+        private static readonly Regex CpfRegex = new(
+            @"^\s*(\d{3})\.?(\d{3})\.?(\d{3})-?(\d{2})\s*$",
+            RegexOptions.Compiled);
         public bool CanHandle(string strategyName) => strategyName == "CPF";
 
         public string Mask(string value, MaskingLevel level)
@@ -20,8 +26,10 @@ namespace DPQ.lib.Strategies
             return level switch
             {
                 MaskingLevel.None => value,
-                MaskingLevel.Partial => Regex.Replace(value, @"(\d{3})\.?(\d{3})\.?(\d{3})-?(\d{2})", "***.***.***-$4"),
-                MaskingLevel.Full => "***.***.***-**",
+                MaskingLevel.Partial => CpfRegex.IsMatch(value)
+                               ? CpfRegex.Replace(value, "***.***.***-$4")   // keeps the 2 check digits
+                               : FullMask,
+                MaskingLevel.Full => FullMask,
                 MaskingLevel.Encrypted => EncryptionService.Encrypt(value),
                 _ => value
             };
